@@ -193,6 +193,19 @@
   footer .flogo img{height:26px;width:auto;margin:0 auto 6px;mix-blend-mode:multiply}
 
 
+  /* ---- 迷ったときに読む記事（tools/update_related.py で中身を更新） ---- */
+  .reads{display:grid;gap:12px;margin-top:18px;padding:0;list-style:none}
+  .rd{display:block;background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(120,80,150,.12);color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+  .rd:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(120,80,150,.18)}
+  .rd:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+  .rd .from{display:inline-block;font-weight:900;font-size:.75rem;padding:5px 12px;border-radius:99px;background:#F7ECFA;color:#B02F80;line-height:1.4}
+  .rd h3{font-size:1.0625rem;line-height:1.6;font-weight:900;margin:10px 0 6px}
+  .rd p{margin:0;color:var(--ink2);font-size:.875rem;line-height:1.75;font-weight:500}
+  .rd .go{display:inline-block;margin-top:10px;font-weight:900;font-size:.875rem;color:var(--link)}
+  .rd .go::after{content:" →"}
+  .reads-more{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:12px;font-weight:700;color:var(--link)}
+  @media (prefers-reduced-motion:reduce){.rd,.rd:hover{transition:none;transform:none}}
+
   /* ---- 追加セクション ---- */
   .reframe{display:grid;gap:12px;margin-top:18px;padding:0;list-style:none}
   .rf{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(120,80,150,.12)}
@@ -534,6 +547,22 @@
       <details><summary>診断結果で仕事は決まりますか？</summary><p>結果だけで仕事を決めることはおすすめしません。仕事選びの手がかりのひとつとして、これまでの経験や希望する働き方と照らし合わせて使ってください。</p></details>
       <details><summary>このページで選んだ内容は保存されますか？</summary><p>いいえ。このページで選んだ迷いや写真は、お使いのブラウザの画面上に表示されるだけで、保存・送信されることはありません。診断は「診断をはじめる」から進みます。</p></details>
       <details><summary>診断のあと、相談はできますか？</summary><p>はい。診断のあと、公式LINEから、メンターに転職を無料で相談できます。</p></details>
+    </section>
+
+    <section class="sec" id="reads" aria-labelledby="h-reads">
+      <h2 id="h-reads">迷ったときに、<br>読んでみる。</h2>
+      <p>答えを急がなくて大丈夫です。考えるヒントになる記事を集めました。</p>
+      <!-- related:start -->
+      <ul class="reads">
+        <li><a class="rd" href="https://blog.shigopita.jp/nijudai-houkousei-kimatte-nakutemo-daijoubu/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">20代のキャリア</span><h3>20代でキャリアの方向性が決まっていなくても大丈夫な理由と、仮決めの進め方</h3><p>20代でキャリアの方向性が決まっていなくても大丈夫な理由を、一般的な考え方で整理し、仮決めして試しながら進める手順を紹介します。</p><span class="go">記事を読む</span></a></li>
+        <li><a class="rd" href="https://blog.shigopita.jp/yametai-yameru-beki-chigai/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">仕事のしんどさ</span><h3>「辞めたい」と「辞めるべき」の違い。気持ちと状況を分けて考える</h3><p>「辞めたい」という気持ちと「辞めるべき状況」の違いを、気持ち・状況・優先順位に分けて整理する考え方と、相談先の考え方を一般論としてまとめます。</p><span class="go">記事を読む</span></a></li>
+        <li><a class="rd" href="https://blog.shigopita.jp/tenshoku-jiku-kimekata/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">未経験からの転職</span><h3>転職活動で最初に作る「軸」の決め方：3つの問いと優先順位のつけ方</h3><p>転職活動の「軸」とは何か、どう決めればよいかを整理します。譲れない条件と妥協できる条件を分け、応募先選びにぶれない基準をつくる考え方です。</p><span class="go">記事を読む</span></a></li>
+        <li><a class="rd" href="https://blog.shigopita.jp/yaritai-koto-nai-shigoto-erabi/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">適職の悩み解決</span><h3>やりたいことがない人の仕事の選び方：「やりたくないこと」から消していく3ステップ</h3><p>やりたいことがなくても仕事は選べます。「やりたくないこと」を先に消し、働き方の条件から候補を作る3ステップを紹介します。</p><span class="go">記事を読む</span></a></li>
+        <li><a class="rd" href="https://blog.shigopita.jp/mukiko-shigoto-wakaranai-kangaekata/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">適職の悩み解決</span><h3>自分に向いている仕事がわからないときの考え方：「正解探し」をやめて3つの視点で絞る</h3><p>自分に向いている仕事がわからないときの考え方を整理。「得意」「苦にならない」「大事にしたい条件」の3つの視点で、候補を絞る手順を紹介します。</p><span class="go">記事を読む</span></a></li>
+        <li><a class="rd" href="https://blog.shigopita.jp/shokushu-shiborenai/?utm_source=lp05&amp;utm_content=reads" data-read="reads"><span class="from">職種ガイド</span><h3>職種を一つに絞れないときの考え方：面接記録の10件以上が複数の職種に関心を持っていた</h3><p>面接記録44件のうち10件以上が、複数の職種に関心を挙げていました。絞れないときの考え方と、決め方の手順を紹介します。</p><span class="go">記事を読む</span></a></li>
+      </ul>
+      <a class="reads-more" href="https://blog.shigopita.jp/tag/mayoi/">ブログの記事をもっと見る</a>
+      <!-- related:end -->
     </section>
 
     <section class="closing" aria-labelledby="h-closing">
