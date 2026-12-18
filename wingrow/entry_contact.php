@@ -227,49 +227,7 @@ if (isset($_POST['back']) && $_POST['back']) {
 
 <body class="close">
     <!-- トップナビ -->
-    <div class="top_nav">
-        <div class="top_nav_title closed">
-            <h1>WINGROW</h1>
-            <p>COMPANY</p>
-            <p>HOMESERVICES</p>
-        </div>
-
-        <div class="top_log">
-            <a href="index.html"><img src="imag/WIBGROW-logo.png" alt="wingrowロゴ"></a>
-        </div>
-        <div class="openbtn" id="openbtn">
-            <span class="open_br"></span>
-            <span class="open_br"></span>
-            <span class="open_br"></span>
-        </div>
-
-
-        <div class="top_navs" id="top_navs">
-            <a href="index.html">
-                <p class="sp_br">HOME</p>
-            </a>
-            <a href="company.html">
-                <p>COMPANY</p>
-            </a>
-            <a href="business.html">
-                <p>BUSINESS</p>
-            </a>
-            <a href="recurite.html">
-                <p>RECRUIT</p>
-            </a>
-            <a href="first_contact.php">
-                <p>CONTACT</p>
-            </a>
-            <a href="privacypolicy.html">
-                <p>PRIVACYPOLICY</p>
-            </a>
-        </div>
-
-        <!-- <a href="https://www.instagram.com/wingrow2017/" class="head__insta" target="_blank" rel="noopener noreferrer">
-            <img src="imag/insta.svg" alt="インスタグラムロゴ">
-        </a> -->
-
-    </div>
+    <script src="js/top-nav.js"></script>
 
     <!-- ぬるぬる -->
     <div id="luxy">
@@ -730,87 +688,10 @@ if (isset($_POST['back']) && $_POST['back']) {
         <?php } ?>
 
         <!-- B & C & R -->
-        <div class="various">
-            <div class="various_center">
-                <a href="business.html" class="various_top">
-                    <img src="imag/Rectangle20.jpg" alt="海外の街並み">
-                    <div class="various_text">
-                        <p>BUSINESS</p>
-                        <!-- <p>テキストテキストテキストテキストテキス トテテキストテキストテキストテ テキストテキストテキストテキストテキ ストテテキストテキストテキストテ テキストテキストテキストテキストテキ ストテテキストテキストテキストテ</p> -->
-                    </div>
-                </a>
-                <div class="various_under">
-                    <a href="first_contact.php" class="various_right">
-                        <img src="imag/Rectangle28.jpg" alt="海外の新聞">
-                        <div class="various_text various_text_right">
-                            <p>CONTACT</p>
-                            <!-- <p>テキストテキスト</p> -->
-                        </div>
-                    </a>
-                    <a href="recurite.html" class="various_left">
-                        <img src="imag/recruit-bus.jpg" alt="海外のバス">
-                        <div class="various_text  various_text_left">
-                            <p>RECRUIT</p>
-                            <!-- <p>テキストテキストテキストテキスト</p> -->
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
+        <script src="js/bcr.js"></script>
 
         <!-- フッター -->
-        <div class="foot_nav">
-            <div class="foot_nav-flex">
-                <div class="foot_logo">
-                    <a href="index.html"><img src="imag/WIBGROW-logo.png" alt="wingrowロゴ"></a>
-                </div>
-                <!-- <div class="foot_navs">
-                <a href="company.html"><p>COMPANY</p></a>
-                <a href="business.html"><p>BUSINESS</p></a>
-                <a href="recurite.html"><p>RECRUIT</p></a>
-                <a href="first_contact.php"><p>CONTACT</p></a>
-                </div> -->
-            </div>
-
-
-            <div class="foot_contents">
-
-                <div class="foot_address">
-                    <p>Main office</p>
-                    <p>Fu-jya-susapporo Bld.10F,
-                        Kita2-jonishi,<br>
-                        Sapporo Shi Chuo Ku, <br class="pc_br">
-                        Hokkaido, 060-0002, Japan<br>
-                        TEL：011-596-0967
-                        / FAX:011-206-0129</p>
-                </div>
-
-                <div class="foot_address">
-                    <p>Osaka office</p>
-                    <p>10F, Ruo-go333,<br class="pc_br">
-                        Minamisemba,<br class="sp_br"> Osaka Shi <br class="pc_br">
-                        Chuo Ku, Osaka Fu, <br>
-                        542-0081, Japan</p>
-                </div>
-
-                <div class="foot_address">
-                    <p>Tokyo office</p>
-                    <p>Toko Bld.9F, <br class="pc_br">
-                        5-15-7 Shinjuku,<br>
-                        Shinjuku ku, Tokyo To<br class="pc_br">
-                        160-0022, Japan</p>
-                </div>
-
-                <div class="foot_address">
-                    <p>Fukuoka office</p>
-                    <p>Tenzinsan Bld.3F,<br class="pc_br">
-                        Tenjin, Fukuoka Shi Chuo Ku,<br>
-                        Fukuoka Ken, 810-0001, Japan</p>
-                </div>
-
-            </div>
-
-        </div>
+        <script src="js/footer.js"></script>
 
 
 
