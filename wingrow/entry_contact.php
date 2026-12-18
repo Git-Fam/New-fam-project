@@ -211,7 +211,7 @@ if (isset($_POST['back']) && $_POST['back']) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/style.css?ver=1.0.7">
+    <link rel="stylesheet" href="css/style.css?ver=1.0.9">
 
     <!-- ファビコン -->
     <link rel="apple-touch-icon" sizes="180x180" href="imag/favicon_package/apple-touch-icon.png">
