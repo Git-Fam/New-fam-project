@@ -1,6 +1,8 @@
 <?php
 session_start();
+require_once __DIR__ . '/turnstile.php';
 $mode = 'input';
+$errmessageTurnstile = '';
 
 // メッセージ
 // $errmessageType = array();
@@ -29,7 +31,7 @@ $errmessageRedMotive = array();
 $errmessageRedPr = array();
 
 if (isset($_POST['back']) && $_POST['back']) {
-    // 何もしない
+    unset($_SESSION['turnstile_ok']);
 } else if (isset($_POST['confirm']) && $_POST['confirm']) {
     // 応募種別
     // if( !$_POST['type']){
@@ -136,10 +138,18 @@ if (isset($_POST['back']) && $_POST['back']) {
 
     if ($errmessageKinds || $errmessageRegion || $errmessageOccupation || $errmessageName || $errmessageNameKana || $errmessageSex  || $errmessageAge || $errmessageTell || $errmessageEmail || $errmessageMessage || $errmessagePr  || $errmessageMotive || $errmessageRedKinds || $errmessageRedRegion || $errmessageRedOccupation || $errmessageRedName || $errmessageRedNameKana || $errmessageRedSex || $errmessageRedAge || $errmessageRedTell || $errmessageRedEmail || $errmessageRedMotive || $errmessageRedPr) {
         $mode = 'input';
+    } else if (!turnstile_verify(isset($_POST['cf-turnstile-response']) ? $_POST['cf-turnstile-response'] : '')) {
+        $errmessageTurnstile = '確認に失敗しました。もう一度お試しください。';
+        $mode = 'input';
     } else {
+        $_SESSION['turnstile_ok'] = true;
         $mode = 'confirm';
     }
 } else if (isset($_POST['send']) && $_POST['send']) {
+    if (empty($_SESSION['turnstile_ok'])) {
+        $errmessageTurnstile = '確認に失敗しました。もう一度お試しください。';
+        $mode = 'input';
+    } else {
     $gomessage = "ご応募を受け付けました。\r\n"
         . "応募地域：" . $_SESSION['region'] . "\r\n"
         // ."応募種別：" . $_SESSION['type'] . "\r\n"
@@ -178,6 +188,7 @@ if (isset($_POST['back']) && $_POST['back']) {
     mb_send_mail('info@wingrow.co.jp', 'ホームページからご応募がありました。', $message);
     $_SESSION = array();
     $mode = 'send';
+    }
 } else {
     // $_SESSION['type'] = "";
     $_SESSION['region'] = "";
@@ -512,6 +523,10 @@ if (isset($_POST['back']) && $_POST['back']) {
                         <span>上記の個人情報の取扱いに関する事項に同意する</span>
                     </label>
 
+                    <?php if ($errmessageTurnstile !== '') { ?>
+                        <p style="color: red; text-align: center;"><?php echo htmlspecialchars($errmessageTurnstile, ENT_QUOTES, 'UTF-8'); ?></p>
+                    <?php } ?>
+                    <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITEKEY, ENT_QUOTES, 'UTF-8'); ?>" data-theme="dark"></div>
                     <div class="button_area">
                         <input class="button" type="submit" name="confirm" value="確認する" />
                     </div>
@@ -703,6 +718,7 @@ if (isset($_POST['back']) && $_POST['back']) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
     <script src="js/script.js" defer></script>
     <script type="text/javascript" src="js/luxy.min.js" charset="utf-8"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 
 </html>
